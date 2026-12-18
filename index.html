@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ponto Salute</title>
+<meta name="theme-color" content="#227b83">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06191b);--ink:light-dark(#1d2a2c,#e8f4f4);--mute:light-dark(#5b6a6c,#9db7b8);--em:#00a89b;--hd:#227b83;--emd:light-dark(#00756c,#3fd6c8);--pink:light-dark(#dff4f1,#123638);--line:light-dark(#d6e6e6,#1b3b3d);--card:light-dark(#f3f9f9,#0b2427);--red:light-dark(#c4183c,#ff7a93)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Schibsted Grotesk',system-ui,Arial,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.05}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}
+.btn{min-height:48px;padding:10px 18px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:600}
+.btn.pri{background:var(--em);border-color:var(--em);color:#fff}
+.btn.del{border-color:var(--red);color:var(--red)}
+.note{color:var(--mute);font-size:14px}
+input[type=text],input[type=password],input[type=time],input[type=number],input[type=month],select{min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#kiosk{min-height:calc(100% - 46px);display:grid;grid-template-rows:1fr auto;background:#1b6a71;color:#fff;position:relative;overflow:hidden;touch-action:pan-y}
+.kbg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 70% at 85% 0%,#2a8f97 0%,rgba(42,143,151,0) 60%),radial-gradient(90% 60% at 0% 100%,#0f4e54 0%,rgba(15,78,84,0) 70%)}
+.kbg svg{position:absolute;left:0;width:100%;bottom:150px;height:120px;opacity:.3}
+.ecg{fill:none;stroke:#7ff0e4;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:ecg 4.5s linear infinite}
+@keyframes ecg{0%{stroke-dashoffset:1400}70%,100%{stroke-dashoffset:0}}
+.kin{position:relative;display:grid;grid-template-rows:auto auto 1fr auto;gap:18px;padding:18px max(16px,5vw) 0;max-width:820px;width:100%;margin:0 auto}
+.khead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.khead .logo{background:#fff;border-radius:16px;padding:8px 12px;width:clamp(140px,38vw,230px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.khead .logo img{display:block;width:100%;height:auto}
+.hello{margin-top:8px}
+.hello h2{font-size:clamp(30px,8vw,48px);line-height:1.05}
+.hello p{margin:8px 0 0;font-size:18px;opacity:.9;max-width:34ch}
+.kclock{font-size:clamp(64px,19vw,150px);font-weight:800;letter-spacing:-3px;line-height:.9;font-variant-numeric:tabular-nums}
+.kclock small{font-size:.42em;letter-spacing:-1px;opacity:.75;margin-left:4px}
+.kdate{font-size:19px;font-weight:600;opacity:.92;margin-top:6px}
+body:has(#kiosk:not([hidden])) .credit{background:#14575d;color:#cfeeea;border-color:rgba(255,255,255,.15)}
+.wx{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:12px 16px;align-self:start;max-width:420px}
+.wx svg{width:64px;height:64px;flex:none}
+.wx b{font-size:34px;line-height:1}
+.wx .wt{font-weight:600}
+.wx .ws{font-size:14px;opacity:.85}
+.swipe{position:relative;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:22px;user-select:none;-webkit-user-select:none}
+.chev{display:grid;gap:2px;margin-bottom:10px}
+.chev i{display:block;width:22px;height:22px;border-left:4px solid #fff;border-top:4px solid #fff;transform:rotate(45deg);opacity:.2;animation:chev 1.6s infinite}
+.chev i:nth-child(1){animation-delay:.4s}.chev i:nth-child(2){animation-delay:.2s}
+@keyframes chev{0%,100%{opacity:.15}40%{opacity:1}}
+.knob{touch-action:none;cursor:grab;display:flex;align-items:center;gap:12px;background:#fff;color:#155e64;border:0;border-radius:999px;padding:16px 30px 16px 16px;font-size:21px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 0 8px rgba(127,240,228,.18);transition:transform .35s cubic-bezier(.2,1.4,.4,1),box-shadow .2s}
+.knob.drag{transition:none;cursor:grabbing}
+.knob .ico{width:44px;height:44px;border-radius:50%;background:var(--em);display:grid;place-items:center}
+.knob .ico svg{width:24px;height:24px}
+.knob.hot{box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 0 14px rgba(127,240,228,.45)}
+.shint{font-size:14px;opacity:.85;margin-top:12px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px max(16px,4vw);position:relative}
+
+
+.foot .btn{min-height:40px;border-color:rgba(255,255,255,.6);color:#fff;padding:6px 14px}
+#status{font-size:13px;opacity:.8}
+.top{background:var(--hd);color:#fff;padding:22px max(16px,4vw) 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:end}
+.top .clock{font-size:clamp(48px,14vw,120px);font-weight:800;letter-spacing:-2px;line-height:.95;font-variant-numeric:tabular-nums}
+.top .date{font-size:18px;font-weight:600;opacity:.95}
+.top .tag{grid-column:1/-1;font-size:14px;opacity:.9}
+.top .logo{align-self:start;background:#fff;border-radius:14px;padding:6px 10px;width:clamp(130px,32vw,220px)}
+.top .logo img{display:block;width:100%;height:auto}
+.credit{text-align:center;font-size:13px;color:var(--mute);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.credit a{color:inherit;font-weight:600;text-decoration:none}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(16px,4vw);border-top:2px solid var(--line);flex-wrap:wrap}
+.foot .btn{min-height:44px}
+</style>
+<style>
+#login{min-height:calc(100% - 46px);display:grid;grid-template-rows:auto 1fr}
+#login .top{grid-template-columns:minmax(0,1fr) auto}
+.lbox{width:100%;max-width:420px;margin:0 auto;padding:28px 16px 40px;display:grid;gap:12px;align-content:start}
+.lbox label{font-weight:600}
+.lbox .btn{min-height:56px;font-size:18px}
+</style>
+<main id="login">
+<header class="top" style="grid-template-columns:1fr"><div><div class="clock" id="lClock">--:--:--</div><div class="date">Ponto eletrônico</div></div></header>
+<div class="lbox">
+<img src="logo.png" alt="Salute Clínica Médica" style="width:min(320px,100%);justify-self:center;margin-bottom:6px">
+<h2 style="font-size:28px">Entrar</h2>
+<label for="lUser">Usuário</label><input type="text" id="lUser" autocomplete="off" autocapitalize="none" spellcheck="false">
+<label for="lPass">Senha ou PIN</label><input type="password" id="lPass" autocomplete="off" inputmode="numeric">
+<div class="bad" id="lErr" hidden role="alert"></div>
+<div class="help" id="lHelp" hidden role="alert"><b>Não está conseguindo entrar?</b>Procure o gestor ou o TI: Jeday Roget.</div>
+<button class="btn pri" id="lGo">Entrar</button>
+<p class="note" id="lStatus">Carregando…</p>
+</div>
+</main>
+<main id="kiosk" hidden>
+<div class="kbg" aria-hidden="true"><svg viewBox="0 0 1000 120" preserveAspectRatio="none"><path class="ecg" d="M0 70 H330 L355 70 L370 40 L385 95 L402 10 L420 110 L436 60 L452 70 H620 L640 70 L652 52 L664 70 H1000"/></svg></div>
+<div class="kin">
+<div class="khead"><div class="logo"><img src="logo.png" alt="Salute Clínica Médica"></div></div>
+<div class="hello"><h2 id="kHello">Olá!</h2><p id="kMsg">&nbsp;</p></div>
+<div class="kc">
+<div class="kclock" id="clock">--:--<small>--</small></div>
+<div class="kdate" id="date">&nbsp;</div>
+<div class="wx" id="wx" hidden style="margin-top:18px"><span id="wxIco"></span><div><b id="wxT">--°</b> <span class="wt" id="wxC"></span><div class="ws" id="wxS"></div></div></div>
+</div>
+<div class="swipe" id="swipe">
+<div class="chev" aria-hidden="true"><i></i><i></i><i></i></div>
+<button class="knob" id="knob" aria-label="Registrar Ponto: arraste para cima"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span>Registrar Ponto</button>
+<div class="shint" id="shint">Arraste para cima</div>
+</div>
+</div>
+<footer class="foot"><span id="status">Conectando…</span><button class="btn" id="kExit">Sair</button></footer>
+</main>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(4,20,13,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet .in{width:100%;max-width:560px;background:var(--bg);border-radius:20px 20px 0 0;padding:22px max(18px,4vw) 26px;border-top:8px solid var(--em);max-height:92%;overflow:auto}
+.sheet h3{font-size:28px;margin-bottom:4px}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.types button{min-height:56px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.types button[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{flex:1 1 160px}
+.big{min-height:64px;font-size:19px}
+.done{text-align:center}
+.done img{width:180px;height:180px;object-fit:cover;border-radius:50%;border:6px solid var(--em);margin:6px auto 14px;display:block;background:var(--card)}
+.done .t{font-size:64px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--emd)}
+.done p{margin:8px 0 0;font-size:19px}
+.err{color:var(--red);font-weight:600;margin-top:10px}
+.bad{background:#c4183c;color:#fff;border-radius:14px;padding:14px 16px;margin-top:14px;font-size:18px;font-weight:700;line-height:1.3}
+.bad small{display:block;font-size:15px;font-weight:500;margin-top:4px}
+.okb{background:#00a86b;color:#fff;border-radius:14px;padding:14px 16px;font-size:22px;font-weight:800;margin-bottom:14px}
+.help{background:#fff4c2;color:#3d2e00;border:3px solid #e0a800;border-radius:14px;padding:14px 16px;margin-top:12px;font-size:17px;font-weight:600;line-height:1.35}
+.help b{display:block;font-size:19px}
+.sheet .in.isbad{border-top-color:#c4183c}
+.dots{display:flex;justify-content:center;gap:14px;margin:16px 0 18px;min-height:22px}
+.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--em)}
+.dots i.f{background:var(--em)}
+.pinhide{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:340px;margin:0 auto}
+.pad button{min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:26px;font-weight:700}
+.pad button:active{background:var(--pink)}
+.pad .fn{font-size:22px}
+.pad .ok{background:var(--em);border-color:var(--em);color:#fff}
+.done h4{font-size:26px;margin:0 0 6px}
+.cam{position:relative;width:min(300px,100%);aspect-ratio:1;margin:8px auto 10px;border-radius:50%;overflow:hidden;border:6px solid var(--em);background:#000}
+.cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam .count{position:absolute;inset:0;display:grid;place-items:center;font-size:96px;font-weight:800;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+</style>
+<div class="sheet" id="punch" hidden role="dialog" aria-modal="true" aria-labelledby="pName">
+<div class="in">
+<div id="pForm">
+<h3 id="pName" style="text-align:center">Digite seu PIN</h3>
+<div id="pPad">
+<div class="dots" id="pDots" aria-live="polite"></div>
+<input type="password" id="pPin" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="PIN" class="pinhide">
+<div class="pad" id="pad"><button data-d="1">1</button><button data-d="2">2</button><button data-d="3">3</button><button data-d="4">4</button><button data-d="5">5</button><button data-d="6">6</button><button data-d="7">7</button><button data-d="8">8</button><button data-d="9">9</button><button data-d="del" class="fn" aria-label="Apagar">⌫</button><button data-d="0">0</button><button data-d="ok" class="ok" id="pShoot">OK</button></div>
+</div>
+<div id="pCam" hidden>
+<div class="cam"><video id="pVid" playsinline muted autoplay></video><div class="count" id="pCount"></div></div>
+<p id="pCamMsg" class="note" style="text-align:center;font-size:16px"></p>
+<button class="btn pri big" id="pSnap" hidden style="width:100%">Tirar foto</button>
+</div>
+<div class="row" style="margin-top:12px"><button class="btn" id="pCancel">Cancelar</button></div>
+<div class="bad" id="pErr" hidden role="alert"></div>
+<div class="help" id="pHelp" hidden role="alert"><b>Não está conseguindo registrar?</b>Procure o gestor ou o TI: Jeday Roget.</div>
+<input type="file" id="pFile" accept="image/*" capture="user" hidden>
+</div>
+<div class="done" id="pDone" hidden>
+<div class="okb" role="status">Ponto registrado com sucesso</div>
+<h4 id="dHello"></h4>
+<img id="dImg" alt="Foto do registro">
+<div class="t" id="dTime">--:--</div>
+<p id="dMsg">Ponto registrado</p>
+</div>
+</div>
+</div>
+
+<div class="sheet" id="pinBox" hidden role="dialog" aria-modal="true" aria-labelledby="pinT">
+<div class="in">
+<h3 id="pinT">Sair do modo ponto</h3>
+<p class="note">Só o gestor pode tirar este aparelho do modo ponto. Digite o PIN do gestor.</p>
+<input type="password" id="pinIn" inputmode="numeric" autocomplete="off" aria-label="PIN do gestor">
+<div class="err" id="pinErr" hidden>PIN incorreto.</div>
+<div class="row" style="margin-top:14px"><button class="btn" id="pinCancel">Cancelar</button><button class="btn pri" id="pinOk">Sair</button></div>
+</div>
+</div>
+
+<main id="mine" hidden>
+<header class="ahead"><div class="wrap"><div class="ttl"><img class="lg" src="logo.png" alt="Salute Clínica Médica"><h1 id="mTitle">Meu ponto</h1></div><button class="btn" id="mExit">Sair</button></div></header>
+<section class="pane wrap">
+<p id="mSched" style="font-weight:600;margin:0 0 12px"></p>
+<div class="filters"><div><label for="mMonth">Mês</label><input type="month" id="mMonth"></div></div>
+<div class="kpis" id="mKpis"></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Entrada</th><th>Intervalo</th><th>2ª entrada</th><th>Saída final</th><th>Trabalhado</th><th>Saldo</th><th>Atraso / saída antecipada</th><th>Observação</th></tr></thead><tbody id="mRows"></tbody></table></div>
+<p class="note" id="mNote">Toque num dia para ver as fotos.</p>
+<div class="detail" id="mDetail" hidden></div>
+<p class="note">Algum horário errado? Fale com o gestor para corrigir.</p>
+</section>
+</main>
+
+<style>
+#admin,#mine{min-height:100%}
+.ahead{background:var(--hd);color:#fff}
+.ahead .lg{height:44px;background:#fff;border-radius:10px;padding:4px 8px;display:block}
+.ahead .ttl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ahead .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px;flex-wrap:wrap}
+.ahead h1{font-size:clamp(28px,6vw,40px)}
+.ahead .btn{border-color:#fff;color:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid var(--line);padding-inline:max(16px,4vw);background:var(--card)}
+.tabs button{flex:none;min-height:48px;padding:0 16px;border:0;border-bottom:4px solid transparent;background:none;color:var(--mute);font-weight:600}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--em)}
+.pane{padding-block:22px 40px}
+.pane h2{font-size:26px;margin-bottom:12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.neg{color:var(--red);font-weight:600}td.pos{color:var(--emd);font-weight:600}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--card)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.ph{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;width:84px}
+.ph img,.ph i{width:72px;height:72px;border-radius:12px;object-fit:cover;border:2px solid var(--line);background:var(--card);display:block}
+.ph button{border:0;background:none;color:var(--red);font-size:13px;min-height:32px;text-decoration:underline}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end;margin-bottom:16px}
+.filters label,.form label{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 18px}
+.kpis div{background:var(--pink);border-radius:14px;padding:14px 16px}
+.kpis b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpis span{font-size:14px}
+.detail{background:var(--card);border-radius:14px;padding:16px;margin-top:14px}
+.list{display:grid;gap:8px;max-width:560px}
+.list div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border:2px solid var(--line);border-radius:12px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:720px}
+.ok{color:var(--emd);font-weight:600}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+<main id="admin" hidden>
+<header class="ahead"><div class="wrap"><div class="ttl"><img class="lg" src="logo.png" alt="Salute Clínica Médica"><h1>Gestão do ponto</h1></div><button class="btn" id="closeAdmin">Sair</button></div></header>
+<nav class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="today">Hoje</button>
+<button role="tab" aria-selected="false" data-t="report">Relatório do mês</button>
+<button role="tab" aria-selected="false" data-t="team">Equipe</button>
+<button role="tab" aria-selected="false" data-t="cfg">Ajustes</button>
+</nav>
+
+<section class="pane wrap" id="t-today">
+<h2>Registros de hoje</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Funcionário</th><th>Entrada</th><th>Intervalo</th><th>2ª entrada</th><th>Saída final</th><th>Fotos</th></tr></thead><tbody id="todayRows"></tbody></table></div>
+<p class="note" id="todayNote"></p>
+</section>
+
+<section class="pane wrap" id="t-report" hidden>
+<h2>Relatório do mês</h2>
+<div class="filters">
+<div><label for="rMonth">Mês</label><input type="month" id="rMonth"></div>
+<div><label for="rStaff">Funcionário</label><select id="rStaff"></select></div>
+<div class="row"><button class="btn" id="rLoad">Atualizar</button><button class="btn pri" id="rCsv">Baixar planilha</button></div>
+</div>
+<div class="kpis" id="kpis"></div>
+<details class="detail" id="obsAdd" style="margin-bottom:14px"><summary style="cursor:pointer;font-weight:700;min-height:32px">Lançar atestado, falta ou observação num dia</summary>
+<div class="form" style="margin-top:12px">
+<div><label for="oStaff">Funcionário</label><select id="oStaff"></select></div>
+<div><label for="oDate">Dia</label><input type="date" id="oDate"></div>
+<div><label for="oType">Tipo</label><select id="oType"><option value="atestado">Atestado</option><option value="justificada">Falta justificada</option><option value="falta">Falta</option><option value="outro">Só observação</option></select></div>
+<div><label for="oText">Observação</label><input type="text" id="oText" maxlength="200" placeholder="Ex.: atestado de 1 dia, CID não informado"></div>
+</div>
+<p><button class="btn pri" id="oSave">Salvar</button> <span class="note" id="oMsg"></span></p>
+<p class="note">Atestado e falta justificada abonam o dia: o saldo fica zerado e não conta atraso. Falta desconta a jornada do dia.</p>
+</details>
+<div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Funcionário</th><th>Entrada</th><th>Intervalo</th><th>2ª entrada</th><th>Saída final</th><th>Trabalhado</th><th>Saldo</th><th>Atraso / saída antecipada</th><th>Observação</th></tr></thead><tbody id="repRows"></tbody></table></div>
+<p class="note" id="repNote">Toque numa linha para ver as fotos, corrigir registros ou lançar observação.</p>
+<div class="detail" id="detail" hidden></div>
+</section>
+
+<section class="pane wrap" id="t-team" hidden>
+<h2>Equipe</h2>
+<div class="form" style="margin-bottom:16px"><div><label for="newName">Nome do funcionário</label><input type="text" id="newName" autocomplete="off"></div><div><label for="newLogin">Usuário (para entrar)</label><input type="text" id="newLogin" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ex.: maria"></div>
+<div><label for="newPin">PIN (4 a 6 números)</label><input type="password" id="newPin" inputmode="numeric" maxlength="6" autocomplete="off"></div><div style="align-self:end"><button class="btn pri" id="addStaff">Adicionar</button></div></div>
+<p class="err" id="teamErr" hidden></p>
+<div class="list" id="teamList"></div>
+</section>
+
+<section class="pane wrap" id="t-cfg" hidden>
+<h2>Jornada padrão e PIN</h2>
+<p class="note">Vale para quem não tem jornada própria. A jornada de cada funcionário é ajustada na aba Equipe.</p>
+<div class="form" id="cSched">
+<div><label for="cStart">Entrada</label><input type="time" id="cStart" data-f="start"></div>
+<div><label for="cLout">Intervalo</label><input type="time" id="cLout" data-f="lunchOut"></div>
+<div><label for="cLin">Segunda entrada</label><input type="time" id="cLin" data-f="lunchIn"></div>
+<div><label for="cEnd">Saída</label><input type="time" id="cEnd" data-f="end"></div>
+<div><label for="cHours">Total de horas no dia</label><input type="time" id="cHours" data-f="hours"></div>
+</div>
+<div class="form" style="margin-top:14px">
+<div><label for="cTol">Tolerância (minutos, para mais ou para menos)</label><input type="number" id="cTol" min="0" step="1"></div>
+<div><label for="cKiosk">Nova senha do ponto</label><input type="password" id="cKiosk" autocomplete="off" placeholder="Deixe vazio para manter"></div>
+<div><label for="cPin">Novo PIN do gestor</label><input type="password" id="cPin" inputmode="numeric" autocomplete="off" placeholder="Deixe vazio para manter"></div>
+</div>
+<p><button class="btn pri" id="cSave">Salvar ajustes</button> <span class="ok" id="cOk" hidden>Salvo.</span></p>
+<p class="note">Controle interno da clínica. Não substitui um registro de ponto homologado pela Portaria 671. As fotos ficam guardadas nesta página; avise a equipe de que o ponto é registrado com foto.</p>
+</section>
+</main>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+/* responsivo */
+th{white-space:normal;vertical-align:bottom}
+.tabs{padding-inline:max(16px,4vw,calc((100% - 1100px)/2 + max(16px,4vw)))}
+.ahead .wrap{flex-wrap:nowrap}
+.ahead h1{font-size:clamp(22px,5vw,40px)}
+.list{max-width:none;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))}
+@media(max-width:640px){
+ .tabs{padding-inline:8px;gap:0}.tabs button{flex:1 1 0;padding:0 6px;font-size:15px}
+ .ahead .lg{height:34px}
+}
+@media(max-width:900px){
+ .stack thead{display:none}.stack tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:2px 12px;padding:12px;margin-bottom:10px;border:2px solid var(--line);border-radius:14px}
+ .stack td{border:0;padding:3px 0;white-space:normal;display:block}
+ .stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:600}
+ .stack td:first-child,.stack td[colspan]{grid-column:1/-1;font-size:17px;font-weight:700}
+ .stack td[colspan]::before{display:none}
+ .stack td:last-child{grid-column:1/-1}
+ .scroll{overflow:visible}
+}
+@media(min-width:900px){
+ #login{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr}
+ #login .top{align-content:center;justify-items:start;padding:40px 5vw}
+ #login .top .clock{font-size:clamp(72px,9vw,140px)}
+ #login .lbox{align-content:center;max-width:440px}
+}
+@media(min-width:1000px){
+ .kin{max-width:1240px;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);grid-template-rows:auto auto 1fr;column-gap:5vw;height:100%}
+ .khead{grid-column:1/-1}
+ .hello{grid-column:1}.kc{grid-column:1;align-self:start}
+ .swipe{grid-column:2;grid-row:2/4;align-self:center;height:auto;min-height:320px;justify-content:center;padding-bottom:0}
+ .kclock{font-size:clamp(110px,11vw,170px)}
+}
+@media(min-width:640px) and (max-width:999px){.kclock{font-size:clamp(90px,16vw,140px)}}
+</style>
+<footer class="credit">JR System - Jeday Roget <a href="tel:+5588981385466">(88) 98138-5466</a></footer>
+</body>
+</html>
